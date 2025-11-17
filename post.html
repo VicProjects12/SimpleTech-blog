@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Post - Simple Tech</title>
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Box Icons (fixed duplicate <link> issue) -->
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Header Section -->
+    <header>
+      <!-- Navigation -->
+      <div class="nav container">
+        <!-- Logo -->
+        <a href="#" class="logo">Simple<span>Tech</span></a>
+
+        <nav class="nav-links">
+          <a href="index.html" class="active">Home</a>
+          <a href="about.html">About</a>
+        </nav>
+
+        <!-- Login Button -->
+        <a href="#" class="login">Login</a>
+      </div>
+    </header>
+
+    <section class="post-container container">
+      <h1 class="page-title">Create New Blog Post</h1>
+
+      <!-- Upload Image -->
+      <div class="upload-section">
+        <label for="postImage" class="upload-label"
+          >Upload Featured Image</label
+        >
+        <input type="file" id="postImage" accept="image/*" />
+        <img id="imagePreview" class="image-preview" src="" alt="" />
+      </div>
+
+      <!-- Post Title -->
+      <input
+        type="text"
+        class="post-title-input"
+        placeholder="Enter post title..."
+      />
+
+      <!-- Article Text -->
+      <textarea
+        class="post-content-input"
+        rows="12"
+        placeholder="Write your article here..."
+      ></textarea>
+
+      <!-- Publish Button -->
+      <button class="publish-btn">Publish Post</button>
+    </section>
+
+    <script>
+      // Image preview script
+      const fileInput = document.getElementById("postImage");
+      const preview = document.getElementById("imagePreview");
+
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files[0];
+        if (file) {
+          preview.src = URL.createObjectURL(file);
+          preview.style.display = "block";
+        }
+      });
+    </script>
+  </body>
+</html>
